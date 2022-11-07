@@ -1,4 +1,4 @@
-Unlike many packages, this package doesn't support auto-pagination. It is because
+Unlike many packages, this package doesn't support auto-pagination (yet). It is because
 
 1. The status ID is a string. According to the API documentation, the status ID is "string (cast from an integer but not guaranteed to be a number)". We can't assume the status ID is parsable to an integer.
 2. Auto-pagination can incur a lot of API calls to Mastodon instances (most of them are community-run).
