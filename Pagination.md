@@ -17,7 +17,8 @@ require(tidyverse)
 max_id <- NULL
 output <- tibble::tibble()
 for (i in 1:4) {
-    res <- get_hashtag_timeline(hashtag = "ichbinhanna", max_id = max_id, limit = 40, instance = "mastodon.social")
+    res <- get_hashtag_timeline(hashtag = "ichbinhanna", max_id = max_id, 
+    limit = 40, instance = "mastodon.social")
     output <- rbind(res, output)
     max_id <- res %>% arrange(created_at) %>% head(1) %>% pull(id)
     Sys.sleep(5)
