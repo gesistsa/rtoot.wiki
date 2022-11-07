@@ -10,34 +10,38 @@ For example, the following gets 4 pages from `get_hashtag_timeline`. The idea is
 ``` r
 require(rtoot)
 #> Loading required package: rtoot
-require(tidyverse)
-#> Loading required package: tidyverse
 ## Most instances won't support `limit` > 40
 
 max_id <- NULL
 output <- tibble::tibble()
 for (i in 1:4) {
-    res <- get_hashtag_timeline(hashtag = "ichbinhanna", max_id = max_id, 
-    limit = 40, instance = "mastodon.social")
+    res <- get_hashtag_timeline(hashtag = "ichbinhanna", max_id = max_id,
+                                limit = 40, instance = "mastodon.social")
     output <- rbind(res, output)
-    max_id <- res %>% arrange(created_at) %>% head(1) %>% pull(id)
+    max_id <- min(res$created_at)
     Sys.sleep(5)
 }
+#> Warning: Unknown or uninitialised column: `created_at`.
+#> Warning in min(res$created_at): no non-missing arguments to min; returning Inf
+#> Warning: Unknown or uninitialised column: `created_at`.
+#> Warning in min(res$created_at): no non-missing arguments to min; returning Inf
+#> Warning: Unknown or uninitialised column: `created_at`.
+#> Warning in min(res$created_at): no non-missing arguments to min; returning Inf
 output
-#> # A tibble: 160 × 29
+#> # A tibble: 40 × 29
 #>    id          uri   created_at          content visib…¹ sensi…² spoil…³ reblo…⁴
 #>    <chr>       <chr> <dttm>              <chr>   <chr>   <lgl>   <chr>     <int>
-#>  1 1082708020… http… 2022-05-09 07:28:48 "<p>Ic… public  FALSE   ""            3
-#>  2 1082667525… http… 2022-05-08 14:19:00 "<p>RT… public  FALSE   ""            0
-#>  3 1082625336… http… 2022-05-07 20:26:03 "<p>Ne… public  FALSE   ""            5
-#>  4 1082624827… http… 2022-05-07 20:13:04 "<p><s… public  FALSE   ""            1
-#>  5 1082622217… http… 2022-05-07 19:06:38 "<p>Ah… public  FALSE   ""            1
-#>  6 1082440552… http… 2022-05-04 14:06:44 "<p><s… public  FALSE   ""            1
-#>  7 1082316872… http… 2022-05-02 09:41:23 "<p><s… public  FALSE   ""            0
-#>  8 1082102990… http… 2022-04-28 15:02:09 "<p><s… public  FALSE   ""            1
-#>  9 1082091424… http… 2022-04-28 10:07:55 "<p>So… public  FALSE   ""            5
-#> 10 1082090579… http… 2022-04-28 09:46:28 "<p>We… public  FALSE   ""            5
-#> # … with 150 more rows, 21 more variables: favourites_count <int>,
+#>  1 1093043148… http… 2022-11-07 20:04:43 "<p>Qu… public  FALSE   ""            2
+#>  2 1093042707… http… 2022-11-07 19:35:13 "<p>Wa… public  FALSE   ""            1
+#>  3 1093032195… http… 2022-11-07 15:25:50 "<p>So… public  FALSE   ""            0
+#>  4 1093023541… http… 2022-11-07 11:46:01 "<p><s… public  FALSE   ""            1
+#>  5 1093020217… http… 2022-11-07 10:21:33 "<p><a… public  FALSE   ""            0
+#>  6 1093017231… http… 2022-11-07 09:05:38 "<p><s… public  FALSE   ""            0
+#>  7 1093016645… http… 2022-11-07 08:50:43 "<p><s… public  FALSE   ""            0
+#>  8 1093015489… http… 2022-11-07 08:21:19 "<p><s… public  FALSE   ""            1
+#>  9 1093015070… http… 2022-11-07 08:10:40 "<p>Ei… public  FALSE   ""            7
+#> 10 1093013471… http… 2022-11-07 07:30:00 "<p>Vo… public  TRUE    "#IchB…       3
+#> # … with 30 more rows, 21 more variables: favourites_count <int>,
 #> #   replies_count <int>, url <chr>, in_reply_to_id <chr>,
 #> #   in_reply_to_account_id <chr>, language <chr>, text <lgl>,
 #> #   application <I<list>>, poll <I<list>>, card <I<list>>, account <list>,
