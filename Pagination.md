@@ -5,6 +5,8 @@ Unlike many packages, this package doesn't support auto-pagination. It is becaus
 
 However, if you really need to get more than one page of results, you can do it manually. Functions with `max_id` and `limit` support pagination.
 
+For example, the following gets 4 pages from `get_hashtag_timeline`. The idea is to make the oldest status ID the `max_id` of the next call.
+
 ``` r
 require(rtoot)
 #> Loading required package: rtoot
