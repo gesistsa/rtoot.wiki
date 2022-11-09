@@ -20,7 +20,7 @@ We will check the new cassettes for this kind of leakage. But please [be respons
 
 ## FAKE TOKEN
 
-After you have done the above, you can create a unit test like you usually do. You might consult the `vcr` documentation on how to create a cassette. If you are lazy, just [use the source, luke](https://github.com/schochastics/rtoot/blob/main/tests/testthat/test-get_timeline_public.R). When you run the test for the first time, it will communicate with the Mastodon API and then a "cassette" will be recorded. The next time you run the test, it will just "replay" from the cassette rather than communication with the Mastodon API.
+After you have done the above, you can create a unit test like you usually do. You might consult the `vcr` documentation on how to create a cassette. If you are lazy, just [use the source, luke](https://github.com/schochastics/rtoot/blob/main/tests/testthat/test-get_timeline_public.R). When you run the test for the first time, it will communicate with the Mastodon API and then a "cassette" will be recorded. The next time you run the test, it will just "replay" from the cassette rather than communicate with the Mastodon API.
 
 However, there is one important warning: **Don't create cassettes with `token = NULL` (the default)!**
 
