@@ -42,5 +42,42 @@ output
 #> #   tags <list>, emojis <I<list>>, favourited <lgl>, reblogged <lgl>,
 #> #   muted <lgl>, bookmarked <lgl>, pinned <lgl>, and abbreviated variable …
 ```
-
 <sup>Created on 2022-11-07 by the [reprex package](https://reprex.tidyverse.org) (v2.0.1)</sup>
+
+## Followers
+
+For some functions, the `max_id` is not as straightforward as for statuses. This mostly concerns calls to functions that involve account level calls, such as `get_followers()`. The max_id in this case is hidden in the header of the response of the API call. 
+For now, these parameters are returned as an attribute of the output. The example below shows how to use it to paginate through the followers of a user.
+
+``` r
+library(rtoot)
+id <- "109302436954721982"
+followers <- tibble::tibble()
+max_id <- NULL
+for(i in 1:3){
+  fol <- get_account_followers(id,max_id = max_id)
+  max_id <- attr(fol,"headers")$max_id  
+  followers <- dplyr::bind_rows(followers,fol)
+}
+followers
+#> # A tibble: 120 × 21
+#>    id       usern…¹ acct  displ…² locked bot   disco…³ group created_at         
+#>    <chr>    <chr>   <chr> <chr>   <lgl>  <lgl> <lgl>   <lgl> <dttm>             
+#>  1 1093122… meddhi… medd… "Moham… FALSE  FALSE TRUE    FALSE 2022-11-06 00:00:00
+#>  2 1093120… wrahool wrah… "Subha… FALSE  FALSE FALSE   FALSE 2020-08-23 00:00:00
+#>  3 1093113… jhurt   jhur… "Jan H… FALSE  FALSE FALSE   FALSE 2022-11-09 00:00:00
+#>  4 1093075… federi… fede… ""      FALSE  FALSE FALSE   FALSE 2022-11-08 00:00:00
+#>  5 1092980… ia4eo   ia4eo "ia4eo" FALSE  FALSE FALSE   FALSE 2022-11-06 00:00:00
+#>  6 1093013… neocar… neoc… "Nicol… FALSE  FALSE TRUE    FALSE 2022-11-05 00:00:00
+#>  7 1093099… huckle… huck… "Huckl… FALSE  FALSE TRUE    FALSE 2022-04-18 00:00:00
+#>  8 1092653… samin   sami… "Samin… FALSE  FALSE TRUE    FALSE 2022-10-31 00:00:00
+#>  9 1093089… migdal… migd… "migda… FALSE  FALSE FALSE   FALSE 2022-11-04 00:00:00
+#> 10 1093086… JuKo    JuKo… "JuKo"  TRUE   FALSE TRUE    FALSE 2022-11-07 00:00:00
+#> # … with 110 more rows, 12 more variables: note <chr>, url <chr>, avatar <chr>,
+#> #   avatar_static <chr>, header <chr>, header_static <chr>,
+#> #   followers_count <int>, following_count <int>, statuses_count <int>,
+#> #   last_status_at <dttm>, fields <I<list>>, emojis <I<list>>, and abbreviated
+#> #   variable names ¹​username, ²​display_name, ³​discoverable
+```
+
+<sup>Created on 2022-11-09 with [reprex v2.0.2](https://reprex.tidyverse.org)</sup>
