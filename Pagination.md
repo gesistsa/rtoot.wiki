@@ -14,7 +14,7 @@ require(rtoot)
 max_id <- NULL
 output <- tibble::tibble()
 for (i in 1:4) {
-    res <- get_hashtag_timeline(hashtag = "ichbinhanna", max_id = max_id,
+    res <- get_timeline_hashtag(hashtag = "ichbinhanna", max_id = max_id,
                                 limit = 40, instance = "mastodon.social")
     output <- rbind(res, output)
     max_id <- res$id[res$created_at == min(res$created_at)]
@@ -24,16 +24,16 @@ output
 #> # A tibble: 160 × 29
 #>    id          uri   created_at          content visib…¹ sensi…² spoil…³ reblo…⁴
 #>    <chr>       <chr> <dttm>              <chr>   <chr>   <lgl>   <chr>     <int>
-#>  1 1082708020… http… 2022-05-09 07:28:48 "<p>Ic… public  FALSE   ""            3
-#>  2 1082667525… http… 2022-05-08 14:19:00 "<p>RT… public  FALSE   ""            0
-#>  3 1082625336… http… 2022-05-07 20:26:03 "<p>Ne… public  FALSE   ""            5
-#>  4 1082624827… http… 2022-05-07 20:13:04 "<p><s… public  FALSE   ""            1
-#>  5 1082622217… http… 2022-05-07 19:06:38 "<p>Ah… public  FALSE   ""            1
-#>  6 1082440552… http… 2022-05-04 14:06:44 "<p><s… public  FALSE   ""            1
-#>  7 1082316872… http… 2022-05-02 09:41:23 "<p><s… public  FALSE   ""            0
-#>  8 1082102990… http… 2022-04-28 15:02:09 "<p><s… public  FALSE   ""            1
-#>  9 1082091424… http… 2022-04-28 10:07:55 "<p>So… public  FALSE   ""            5
-#> 10 1082090579… http… 2022-04-28 09:46:28 "<p>We… public  FALSE   ""            5
+#>  1 1083760406… http… 2022-05-27 21:32:23 "<p>4 … public  FALSE   ""            0
+#>  2 1083704851… http… 2022-05-26 21:59:32 "<p>On… public  FALSE   ""            0
+#>  3 1083580751… http… 2022-05-24 17:22:51 "<p>Eb… public  FALSE   ""            0
+#>  4 1083573640… http… 2022-05-24 14:22:41 "<p>No… public  FALSE   ""            0
+#>  5 1083519226… http… 2022-05-23 15:18:51 "<p>An… public  FALSE   ""            3
+#>  6 1083346039… http… 2022-05-20 13:53:56 "<p><s… public  FALSE   ""            0
+#>  7 1083342732… http… 2022-05-20 12:30:22 "<p>Da… public  FALSE   ""            0
+#>  8 1083336272… http… 2022-05-20 09:46:05 "<p>Di… public  FALSE   ""            0
+#>  9 1083333308… http… 2022-05-20 08:30:43 "<p>Li… public  FALSE   ""            0
+#> 10 1083176989… http… 2022-05-17 14:15:19 "<p>Ur… public  FALSE   ""            2
 #> # … with 150 more rows, 21 more variables: favourites_count <int>,
 #> #   replies_count <int>, url <chr>, in_reply_to_id <chr>,
 #> #   in_reply_to_account_id <chr>, language <chr>, text <lgl>,
@@ -42,7 +42,8 @@ output
 #> #   tags <list>, emojis <I<list>>, favourited <lgl>, reblogged <lgl>,
 #> #   muted <lgl>, bookmarked <lgl>, pinned <lgl>, and abbreviated variable …
 ```
-<sup>Created on 2022-11-07 by the [reprex package](https://reprex.tidyverse.org) (v2.0.1)</sup>
+
+<sup>Created on 2022-11-10 by the [reprex package](https://reprex.tidyverse.org) (v2.0.1)</sup>
 
 ## Followers
 
