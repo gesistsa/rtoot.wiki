@@ -65,15 +65,15 @@ followers
 #>    id       usern…¹ acct  displ…² locked bot   disco…³ group created_at         
 #>    <chr>    <chr>   <chr> <chr>   <lgl>  <lgl> <lgl>   <lgl> <dttm>             
 #>  1 1093122… meddhi… medd… "Moham… FALSE  FALSE TRUE    FALSE 2022-11-06 00:00:00
-#>  2 1093120… wrahool wrah… "Subha… FALSE  FALSE FALSE   FALSE 2020-08-23 00:00:00
-#>  3 1093113… jhurt   jhur… "Jan H… FALSE  FALSE FALSE   FALSE 2022-11-09 00:00:00
+#>  2 1093120… wrah… wrah… "Subha… FALSE  FALSE FALSE   FALSE 2020-08-23 00:00:00
+#>  3 1093113… jhu…   jhur… "Jan H… FALSE  FALSE FALSE   FALSE 2022-11-09 00:00:00
 #>  4 1093075… federi… fede… ""      FALSE  FALSE FALSE   FALSE 2022-11-08 00:00:00
-#>  5 1092980… ia4eo   ia4eo "ia4eo" FALSE  FALSE FALSE   FALSE 2022-11-06 00:00:00
+#>  5 1092980… ia4…   ia4eo "ia4eo" FALSE  FALSE FALSE   FALSE 2022-11-06 00:00:00
 #>  6 1093013… neocar… neoc… "Nicol… FALSE  FALSE TRUE    FALSE 2022-11-05 00:00:00
 #>  7 1093099… huckle… huck… "Huckl… FALSE  FALSE TRUE    FALSE 2022-04-18 00:00:00
-#>  8 1092653… samin   sami… "Samin… FALSE  FALSE TRUE    FALSE 2022-10-31 00:00:00
+#>  8 1092653… sam…   sami… "Samin… FALSE  FALSE TRUE    FALSE 2022-10-31 00:00:00
 #>  9 1093089… migdal… migd… "migda… FALSE  FALSE FALSE   FALSE 2022-11-04 00:00:00
-#> 10 1093086… JuKo    JuKo… "JuKo"  TRUE   FALSE TRUE    FALSE 2022-11-07 00:00:00
+#> 10 1093086… Ju…    JuKo… "Ju…"  TRUE   FALSE TRUE    FALSE 2022-11-07 00:00:00
 #> # … with 110 more rows, 12 more variables: note <chr>, url <chr>, avatar <chr>,
 #> #   avatar_static <chr>, header <chr>, header_static <chr>,
 #> #   followers_count <int>, following_count <int>, statuses_count <int>,
