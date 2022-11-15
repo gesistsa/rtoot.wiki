@@ -6,7 +6,7 @@ In order to prevent you from leaking any sensitive information:
 
 ## RTOOT_DEFAULT_TOKEN
 
-You need to create the environment variable `RTOOT_DEFAULT_TOKEN` to match the current token you are using. This step is needed to censor your token in the cassette. It is because your token will be etched into the headers. We have instructed `vcr` to [censor it](https://github.com/schochastics/rtoot/blob/main/tests/testthat/setup-rtoot.R) by matching `RTOOT_DEFAULT_TOKEN`. If you set it up correctly, you should see the cassette file with a line like this instead of your actual token.
+You need to create the environment variable `RTOOT_DEFAULT_TOKEN` to match the current token you are using. You can create this using the function `convert_token_to_envvar`. This step is needed to censor your token in the cassette. It is because your token will be etched into the headers. We have instructed `vcr` to [censor it](https://github.com/schochastics/rtoot/blob/main/tests/testthat/setup-rtoot.R) by matching `RTOOT_DEFAULT_TOKEN`. If you set it up correctly, you should see the cassette file with a line like this instead of your actual token.
 
 ```yaml
     headers:
@@ -26,14 +26,12 @@ However, there is one important warning: **Don't create cassettes with `token = 
 
 For some API calls, it would be okay, especially when `instance` is specified and `anonymous` is `TRUE`. However, due to the decentralised nature of Mastodon, different people's token objects can point to different instances. And [faux pas likes this](https://github.com/schochastics/rtoot/issues/19#issuecomment-1308852394) would happen.
 
-As you should have the environment variable `RTOOT_DEFAULT_TOKEN`, please take the "fake token" approach. The instance doesn't need to be "social.tchncs.de", but you must pin down the instance like so:
+As you should have the environment variable `RTOOT_DEFAULT_TOKEN`, please take the "fake token" approach. The instance doesn't need to be "social.tchncs.de", but you must pin down the instance used to create the cassette like so:
 
 ```r
-fake_token <- list(bearer = Sys.getenv("RTOOT_DEFAULT_TOKEN"))
+fake_token <- rtoot:::get_token_from_envvar("RTOOT_DEFAULT_TOKEN", check_stop = FALSE)
 fake_token$type <- "user"
 fake_token$instance <- "social.tchncs.de"
-class(fake_token) <- "rtoot_bearer"
-
 
 test_that("get_timeline_public", {
   vcr::use_cassette("get_timeline_public_default", {
