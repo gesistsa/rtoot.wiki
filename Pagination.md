@@ -1,3 +1,8 @@
+**This page is only applies for the CRAN version 0.1.0**  
+**The dev version on github 0.1.0.9000 supports pagination automatically**
+
+***
+
 Unlike many packages, this package doesn't support auto-pagination (yet). It is because
 
 1. Auto-pagination can incur a lot of API calls to Mastodon instances (most of them are community-run).
