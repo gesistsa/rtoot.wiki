@@ -6,4 +6,5 @@ Welcome to the rtoot wiki!
 
 For developers
 
+* [[test]] - Testing this package
 * [[vcr]] - A short guide on creating cassettes
