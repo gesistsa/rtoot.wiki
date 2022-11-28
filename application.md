@@ -95,3 +95,25 @@ purrr::map_chr(x$application, extract_application)
 ```
 
 <sup>Created on 2022-11-28 by the [reprex package](https://reprex.tidyverse.org) (v2.0.1)</sup>
+
+A quick analysis like this can be done: Comparing the length of toots from iOS and Web.
+
+``` r
+require(tidyverse)
+#> Loading required package: tidyverse
+extract_application <- function(application) {
+    if (length(application) == 0) {
+        return(NA)
+    } else {
+        return(application$name)
+    }
+}
+
+x %>% mutate(device = purrr::map_chr(x$application, extract_application), toot_length = nchar(content)) %>% filter(!is.na(device)) %>%
+    ggplot(aes(x = device, y = toot_length))  + geom_dotplot(binaxis='y', stackdir='center', dotsize = 0.5)
+#> Bin width defaults to 1/30 of the range of the data. Pick better value with `binwidth`.
+```
+
+![](https://i.imgur.com/2Vw6xSq.png)
+
+<sup>Created on 2022-11-28 by the [reprex package](https://reprex.tidyverse.org) (v2.0.1)</sup>
