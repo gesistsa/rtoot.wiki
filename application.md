@@ -101,13 +101,6 @@ A quick analysis like this can be done: Comparing the length of toots from iOS a
 ``` r
 require(tidyverse)
 #> Loading required package: tidyverse
-extract_application <- function(application) {
-    if (length(application) == 0) {
-        return(NA)
-    } else {
-        return(application$name)
-    }
-}
 
 x %>% mutate(device = purrr::map_chr(x$application, extract_application), toot_length = nchar(content)) %>% filter(!is.na(device)) %>%
     ggplot(aes(x = device, y = toot_length))  + geom_dotplot(binaxis='y', stackdir='center', dotsize = 0.5)
