@@ -4,6 +4,7 @@ Welcome to the rtoot wiki!
 * [[listcolumns]] - Tips on how to deal with list columns
     * [[application]] - Analysis of the ``application`` field, e.g. comparing toots from different devices 
 * [[html]] - Tips on how to deal with the HTML output
+* [[Instances]] - How to get a list of mastodon instances
 
 
 For developers
