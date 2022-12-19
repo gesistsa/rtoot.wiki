@@ -1,3 +1,5 @@
+**The dead API in rtoot 0.2.0 was now replaced in Version 0.2.0.9000. The described workaround is only needed if you dont hav access to newer versions or rtoot yet**
+
 The package includes a function `get_fedi_instances()`which currently doesn't work because the underlying API is dead.
 
 If you want to get a list of instances, you can do so via [instances.social](https://instances.social)
