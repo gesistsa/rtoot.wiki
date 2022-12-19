@@ -1,4 +1,4 @@
-**This page is only applies for the CRAN version 0.1.0**  
+**This page only applies for the CRAN version 0.1.0**  
 **The dev version on github 0.1.0.9000 supports pagination automatically**
 
 ***
